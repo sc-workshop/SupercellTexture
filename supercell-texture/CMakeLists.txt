@@ -26,26 +26,9 @@ target_sources(${TARGET} PRIVATE ${HEADERS} ${SOURCES})
 target_include_directories(${TARGET} PUBLIC source)
 target_link_libraries(${TARGET} PUBLIC wk::core supercell::compression)
 
-set_target_properties(${TARGET} PROPERTIES
-    FOLDER supercell-sdk/core
-)
-
 # setup project
 wk_project_setup(${TARGET})
 
-# SCTX
-wk_flatbuffers_generate_headers(
-    TARGET SCTX_API
-    INCLUDE_PREFIX texture/SCTX
-    SCHEMAS ${SCTX_SCHEMAS}
-    FLAGS --cpp-std=c++17  # NOTE(pavidloq): should we use C++20 here??
-)
-
-# FIXME(pavidloq): twice?
 set_target_properties(${TARGET} PROPERTIES
     FOLDER supercell-sdk/core
-)
-
-target_link_libraries(${TARGET}
-    PUBLIC SCTX_API
 )

@@ -13,7 +13,7 @@ wk_project_setup(${CLI_TARGET})
 wk_include_argparse()
 
 set_target_properties(${CLI_TARGET} PROPERTIES
-    FOLDER SupercellSDK/tools
+    FOLDER supercell-sdk/tools
 )
 
 target_include_directories(${CLI_TARGET} PUBLIC source)

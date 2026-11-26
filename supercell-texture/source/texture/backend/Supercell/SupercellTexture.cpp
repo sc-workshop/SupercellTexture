@@ -3,8 +3,8 @@
 #include "ScPixel.hpp"
 #include "compression/compression.h"
 #include "core/hashing/ncrypto/fnv.h"
-#include "texture/SCTX/Header_generated.h"
-#include "texture/SCTX/MipMapData_generated.h"
+#include "texture/generated/sctx/Header_generated.h"
+#include "texture/generated/sctx/MipMapData_generated.h"
 
 using namespace wk;
 
@@ -346,7 +346,7 @@ namespace sc::texture {
 
                     extensions.push_back(off_proxy_texture.Union());
                     extensions_types.push_back(SCTX::Extension::ExtensionProxyTexture);
-                }                
+                }
             }
 
             Offset<SCTX::Extensions> off_extensions;
